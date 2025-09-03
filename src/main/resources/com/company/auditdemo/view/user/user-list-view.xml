@@ -45,7 +45,7 @@
             <!-- NEW: nút xem lịch sử audit -->
             <button id="showAuditButton"
                     action="usersDataGrid.showAuditAction"
-                    text="Xem lịch sử"
+                    text="View audit history"
                     icon="EYE"
                     enabled="false"/>
 
