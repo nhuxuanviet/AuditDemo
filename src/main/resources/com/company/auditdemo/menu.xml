@@ -3,7 +3,11 @@
 
     <menu id="application" title="msg://com.company.auditdemo/menu.application.title" opened="true">
         <item view="User.list" title="msg://com.company.auditdemo.view.user/UserListView.title"/>
+
         <item view="EntityHistoryView" title="msg://com.company.auditdemo.view.entityhistory/entityhistoryview.title"/>
+
+        <item view="EntityLogViewLite"
+              title="msg://com.company.auditdemo.view.entitylogviewlite/entityLogViewLite.title"/>
     </menu>
 
 </menu-config>
