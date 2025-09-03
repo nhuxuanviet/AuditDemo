@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="AuditDemo">
+        <createTable tableName="AUDIT_CHANGE_LOG">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_AUDIT_CHANGE_LOG"/>
+            </column>
+            <column name="ENTITY_NAME" type="VARCHAR(255)"/>
+            <column name="ENTITY_ID" type="VARCHAR(255)"/>
+            <column name="CHANGE_TYPE" type="VARCHAR(255)"/>
+            <column name="CHANGE_TS" type="DATETIME"/>
+            <column name="CHANGED_BY" type="VARCHAR(255)"/>
+            <column name="ATTRS_JSON" type="CLOB"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="AuditDemo">
+        <dropIndex indexName="idx_outbox_created" tableName="outbox_event"/>
+    </changeSet>
+    <changeSet id="3" author="AuditDemo">
+        <dropIndex indexName="idx_outbox_processed" tableName="outbox_event"/>
+    </changeSet>
+    <changeSet id="4" author="AuditDemo">
+        <modifyDataType columnName="CHANGE_TYPE" newDataType="VARCHAR(255)" tableName="OUTBOX_EVENT"/>
+    </changeSet>
+    <changeSet id="5" author="AuditDemo">
+        <modifyDataType columnName="ENTITY_ID" newDataType="VARCHAR(255)" tableName="OUTBOX_EVENT"/>
+    </changeSet>
+</databaseChangeLog>
