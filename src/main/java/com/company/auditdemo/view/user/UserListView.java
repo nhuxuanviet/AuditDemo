@@ -1,6 +1,7 @@
 package com.company.auditdemo.view.user;
 
 import com.company.auditdemo.entity.User;
+import com.company.auditdemo.view.entityhistory.EntityHistoryView;
 import com.company.auditdemo.view.extentitylog.ExtEntityLogView;
 import com.company.auditdemo.view.main.MainView;
 import com.vaadin.flow.router.Route;
@@ -52,8 +53,8 @@ public class UserListView extends StandardListView<User> {
         Object entityId = EntityValues.getId(selected);
 
         // Mở view Audit dạng dialog và truyền filter
-        DialogWindow<ExtEntityLogView> dw = dialogWindows
-                .view(this, ExtEntityLogView.class)
+        DialogWindow<EntityHistoryView> dw = dialogWindows
+                .view(this, EntityHistoryView.class)
                 .open(); // open() trả về DialogWindow
 
         // truyền tiêu chí lọc rồi load
