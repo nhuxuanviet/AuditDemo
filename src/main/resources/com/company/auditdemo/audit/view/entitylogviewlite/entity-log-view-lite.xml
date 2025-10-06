@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="Lịch sử thay đổi (rút gọn)">
+    <data>
+        <collection id="entityLogDc"
+                    class="com.company.auditdemo.audit.entity.ExtAuditLogItem">
+            <fetchPlan extends="_local">
+                <property name="entityRef" fetchPlan="_local"/>
+            </fetchPlan>
+            <loader id="entityLogDl">
+                <query>
+                    select e from audit_EntityLog e order by e.eventTs
+                    <condition>
+                        <and>
+                            <c:jpql>
+                                <c:where>e.type = :changeType</c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where>e.entity = :entityName</c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where>e.username = :user</c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where>e.substitutedUsername = :substitutedUser</c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where><![CDATA[e.eventTs >= :fromDate]]></c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where><![CDATA[e.eventTs <= :tillDate]]></c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where>e.entityRef.entityId = :entityId</c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where>e.entityRef.stringEntityId = :stringEntityId</c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where>e.entityRef.intEntityId = :intEntityId</c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where>e.entityRef.longEntityId = :longEntityId</c:where>
+                            </c:jpql>
+                        </and>
+                    </condition>
+                </query>
+            </loader>
+        </collection>
+
+        <collection id="entityLogAttrDc"
+                    class="io.jmix.audit.entity.EntityLogAttr"
+                    fetchPlan="_local">
+        </collection>
+    </data>
+
+    <!-- Tự điều khiển load để set tham số trước -->
+    <facets>
+        <dataLoadCoordinator auto="false"/>
+    </facets>
+
+    <layout width="100%" height="100%">
+        <formLayout>
+            <datePicker id="fromDateField" datatype="localDate" label="Từ ngày"/>
+            <datePicker id="tillDateField" datatype="localDate" label="Đến ngày"/>
+            <button id="searchBtn" text="Tải" icon="SEARCH" themeNames="primary"/>
+        </formLayout>
+
+        <split orientation="HORIZONTAL" splitterPosition="50" width="100%" height="100%">
+            <vbox width="100%">
+                <dataGrid id="entityLogTable"
+                          dataContainer="entityLogDc"
+                          width="100%" height="100%"
+                          columnReorderingAllowed="true"
+                          selectionMode="SINGLE">
+                    <columns resizable="true">
+                        <column property="eventTs"/>
+                        <column property="username"/>
+                        <column property="type"/>
+                        <column property="entityInstanceName"/>
+                        <column property="description"/>
+                        <column property="ip"/>
+                    </columns>
+                </dataGrid>
+            </vbox>
+            <vbox width="100%">
+                <h4>Chi tiết thay đổi:</h4>
+                <dataGrid id="entityLogAttrTable"
+                          dataContainer="entityLogAttrDc"
+                          width="100%" height="100%"
+                          columnReorderingAllowed="true">
+                    <columns resizable="true">
+                        <column property="name" key="name" header="Attribute"/>
+                        <column property="oldValue" key="oldValue" header="Old Value"/>
+                        <column property="value" key="value" header="New Value"/>
+                    </columns>
+                </dataGrid>
+            </vbox>
+        </split>
+    </layout>
+</view>

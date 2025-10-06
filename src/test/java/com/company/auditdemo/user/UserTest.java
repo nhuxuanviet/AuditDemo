@@ -1,6 +1,6 @@
 package com.company.auditdemo.user;
 
-import com.company.auditdemo.entity.User;
+import com.company.auditdemo.audit.entity.User;
 import com.company.auditdemo.test_support.AuthenticatedAsAdmin;
 import io.jmix.core.DataManager;
 import io.jmix.core.security.UserRepository;
